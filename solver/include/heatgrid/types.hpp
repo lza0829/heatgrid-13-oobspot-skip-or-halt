@@ -23,10 +23,17 @@ struct Field {
 
   Field() = default;
   Field(int nx_, int ny_, double fill = 0.0)
-      : nx(nx_), ny(ny_), data(static_cast<std::size_t>(nx_ * ny_), fill) {}
+      : nx(nx_), ny(ny_),
+        data(static_cast<std::size_t>(nx_) * static_cast<std::size_t>(ny_), fill) {}
 
-  double& at(int i, int j) { return data[static_cast<std::size_t>(j * nx + i)]; }
-  double at(int i, int j) const { return data[static_cast<std::size_t>(j * nx + i)]; }
+  double& at(int i, int j) {
+    return data[static_cast<std::size_t>(j) * static_cast<std::size_t>(nx) +
+                static_cast<std::size_t>(i)];
+  }
+  double at(int i, int j) const {
+    return data[static_cast<std::size_t>(j) * static_cast<std::size_t>(nx) +
+                static_cast<std::size_t>(i)];
+  }
 };
 
 struct SourceItem {

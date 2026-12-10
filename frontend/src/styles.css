@@ -253,3 +253,109 @@ button.ghost {
     flex-direction: column;
   }
 }
+
+/* 越界听边专题页：边档切换 + 两处独立终点灯 + 与截面同态的并表灯 */
+.axis-tag {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--clay-deep);
+  border: 2px solid var(--ink);
+  background: #fff8f2;
+  padding: 0.3rem 0.7rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  white-space: nowrap;
+}
+
+.edge-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.9rem 0 0.2rem;
+}
+
+.edge-btn.active {
+  background: var(--moss);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.edge-reload {
+  margin-left: auto;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.lights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.7rem;
+  margin: 0.9rem 0 0.4rem;
+}
+
+.light {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 0.6rem 0.8rem;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.light .lamp {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #cdbfaa;
+  flex: 0 0 auto;
+}
+
+.light.on .lamp {
+  background: var(--moss);
+  box-shadow: 0 0 0 3px rgba(61, 107, 79, 0.22);
+}
+
+.light.bad .lamp {
+  background: var(--warn);
+  box-shadow: 0 0 0 3px rgba(156, 59, 59, 0.22);
+}
+
+.light.off .lamp {
+  background: #c9a227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.22);
+}
+
+.light-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.light-text strong {
+  font-size: 0.92rem;
+  font-family: var(--font-display);
+}
+
+.light-text small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.light.bad .light-text small {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .edge-reload {
+    margin-left: 0;
+  }
+  .axis-tag {
+    white-space: normal;
+  }
+}
